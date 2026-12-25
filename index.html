@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChanDyKH - បំលែងអក្សរទៅជាសំឡេងខ្មែរ</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Lucide Icons សម្រាប់រូបតំណាងក្នុង Login/Register -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Kantumruy Pro for Khmer & Inter for English -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Kantumruy+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base Typography */
+        body {
+            font-family: 'Kantumruy Pro', 'Inter', sans-serif;
+            overflow-x: hidden;
+            transition: background 0.8s ease;
+        }
+
+        /* 16x9 Feature Banner Logo Cards */
+        .card-16x9 {
+            aspect-ratio: 16 / 9;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+        }
+        .card-16x9:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35), 0 0 25px rgba(255, 255, 255, 0.25);
+        }
+
+        /* Natural Gradient Text for Footer */
+        .natural-gradient-text {
+            background: linear-gradient(
+                270deg,
+                #86efac,
+                #fde047,
+                #67e8f9,
+                #fdba74,
+                #a7f3d0,
+                #86efac
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 8s ease infinite;
+        }
+
+        /* Animated RGB Gradient Text */
+        .animated-color-text {
+            background: linear-gradient(
+                270deg,
+                #fde047,
+                #fb7185,
+                #38bdf8,
+                #4ade80,
+                #c084fc,
+                #fde047
+            );
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 5s ease infinite;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Subtle Float Animation for Header Logo */
+        .logo-float {
+            animation: gentleFloatText 3.5s ease-in-out infinite;
+        }
+        @keyframes gentleFloatText {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        /* Back-and-Forth Slide Animation for Header Logo */
+        .logo-slide-back-forth {
+            display: inline-block;
+            animation: slideBackForth 4.5s ease-in-out infinite;
+        }
+        @keyframes slideBackForth {
+            0%, 100% { transform: translateX(-18px); }
+            50% { transform: translateX(18px); }
+        }
+
+        /* 3D Glassmorphism Logo Text */
+        .logo-3d {
+            font-family: 'Inter', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.05em;
+            color: rgba(255, 255, 255, 0.92);
+            text-shadow: 
+                0 1px 0 rgba(255, 255, 255, 0.8),
+                0 2px 0 rgba(200, 220, 255, 0.6),
+                0 3px 0 rgba(180, 200, 255, 0.4),
+                0 4px 0 rgba(160, 180, 255, 0.2),
+                0 8px 20px rgba(0, 0, 0, 0.25),
+                0 0 15px rgba(255, 255, 255, 0.5);
+            background: linear-gradient(135deg, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.05) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.45);
+            border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), inset 0 2px 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Animated glowing border inside cards */
+        .glow-ring {
+            animation: pulseGlow 3s ease-in-out infinite alternate;
+        }
+        @keyframes pulseGlow {
+            0% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.4), inset 0 0 10px rgba(253, 224, 71, 0.2); }
+            100% { box-shadow: 0 0 30px rgba(192, 132, 252, 0.65), inset 0 0 20px rgba(56, 189, 248, 0.35); }
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Glass Button */
+        .glass-btn {
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            transition: all 0.25s ease;
+        }
+        .glass-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Theme Backgrounds */
+        .bg-theme-1 { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 50%, #4b6cb7 100%); }
+        .bg-theme-2 { background: linear-gradient(135deg, #42275a 0%, #734b6d 50%, #9b59b6 100%); }
+        .bg-theme-3 { background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%); }
+        .bg-theme-4 { background: linear-gradient(135deg, #134e5e 0%, #71b280 100%); }
+        .bg-theme-5 { background: linear-gradient(135deg, #870000 0%, #190a05 100%); }
+
+        /* Animated Rumduol Flower Layer */
+        #rumduol-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .rumduol-flower {
+            position: absolute;
+            pointer-events: none;
+            opacity: 0.45;
+            filter: drop-shadow(0 0 8px rgba(255, 230, 128, 0.5));
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+            animation: floatGentle 10s ease-in-out infinite;
+        }
+
+        @keyframes floatGentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-25px) rotate(12deg); }
+        }
+
+        /* Spawned Flower on Click */
+        .click-flower {
+            position: fixed;
+            pointer-events: none;
+            z-index: 5;
+            animation: flowerBounce 1.8s ease-out forwards;
+        }
+
+        @keyframes flowerBounce {
+            0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 0.9; }
+            50% { transform: translate(-50%, -90px) scale(1.2) rotate(180deg); opacity: 0.85; }
+            100% { transform: translate(-50%, 60px) scale(0.5) rotate(360deg); opacity: 0; }
+        }
+
+        /* Slide-out Drawer */
+        #side-menu {
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Fade Animation for Auth Forms */
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); }
+        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.3); border-radius: 99px; }
+    </style>
+</head>
+<body class="bg-theme-1 min-h-screen text-white flex flex-col relative selection:bg-yellow-300 selection:text-blue-900">
+
+    <!-- Floating Rumduol Flowers Background -->
+    <div id="rumduol-container"></div>
+
+    <!-- Header / Navigation Bar -->
+    <header class="sticky top-0 z-30 w-full px-4 py-3 sm:px-6">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+            <!-- Top Left: Call Center Logo -> t.me/lychandy -->
+            <a href="https://t.me/lychandy" target="_blank" rel="noopener noreferrer" 
+               class="glass-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white relative group shrink-0"
+               title="Call Center - Telegram">
+                <i class="fa-solid fa-headset text-xl sm:text-2xl text-yellow-300 group-hover:scale-110 transition-transform"></i>
+                <span class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-green-400 border-2 border-blue-900 rounded-full animate-pulse"></span>
+            </a>
+
+            <!-- Top Center: 3D Glassmorphism ChanDyKH Animated Color-Changing Logo -->
+            <a href="#top" class="logo-3d logo-float px-5 py-2 sm:px-8 sm:py-2.5 rounded-2xl flex items-center gap-2.5 select-none overflow-hidden">
+                <span class="logo-slide-back-forth flex items-center gap-2.5">
+                    <i class="fa-solid fa-waveform-lines text-xl sm:text-2xl animated-color-text"></i>
+                    <span class="text-xl sm:text-3xl tracking-wider animated-color-text font-extrabold">
+                        ChanDyKH
+                    </span>
+                </span>
+            </a>
+
+            <!-- Top Right: Menu Button -->
+            <button id="menu-open-btn" 
+                    class="glass-btn w-12 h-12 sm:w-14 sm:h-14 rounded-2xl flex items-center justify-center text-white shrink-0"
+                    aria-label="Open Menu">
+                <i class="fa-solid fa-bars-staggered text-xl sm:text-2xl"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Slide-Out Menu Drawer (Right Side) -->
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-40 hidden transition-opacity"></div>
+    <aside id="side-menu" class="fixed top-0 right-0 h-full w-80 max-w-[85vw] glass-card z-50 translate-x-full flex flex-col justify-between p-6 border-l border-white/30 overflow-y-auto">
+        <div>
+            <!-- Drawer Header -->
+            <div class="flex items-center justify-between mb-6 pb-4 border-b border-white/20">
+                <span class="text-xl font-bold tracking-wide animated-color-text" data-i18n="menu_title">ម៉ឺនុយ (Menu)</span>
+                <button id="menu-close-btn" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-white/30 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Menu Items -->
+            <nav class="flex flex-col gap-3">
+                <button onclick="scrollToSection('card-khmertts')" class="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-r from-indigo-500/25 to-purple-500/25 hover:from-indigo-500/40 hover:to-purple-500/40 border border-indigo-300/40 transition text-left">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-500/40 flex items-center justify-center text-white shrink-0 border border-white/30">
+                        <i class="fa-solid fa-robot text-lg animated-color-text"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold animated-color-text">KhmerTTS-Ai</div>
+                        <div class="text-xs text-white/75" data-i18n="menu_tts_sub">បំលែងអក្សរជាសំឡេង AI</div>
+                    </div>
+                </button>
+
+                <button onclick="scrollToSection('card-khmerweather')" class="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-r from-sky-500/25 to-cyan-500/25 hover:from-sky-500/40 hover:to-cyan-500/40 border border-sky-300/40 transition text-left">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/40 flex items-center justify-center text-white shrink-0 border border-white/30">
+                        <i class="fa-solid fa-cloud-sun-rain text-lg animated-color-text"></i>
+                    </div>
+                    <div>
+                        <div class="font-bold animated-color-text">KhmerWeather</div>
+                        <div class="text-xs text-white/75" data-i18n="menu_weather_sub">ព្យាករណ៍អាកាសធាតុខ្មែរ</div>
+                    </div>
+                </button>
+
+                <div class="border-t border-white/15 my-1"></div>
+
+                <button id="btn-open-auth" class="flex items-center gap-4 p-3.5 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/20 transition text-left">
+                    <div id="menu-auth-icon-box" class="w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center text-blue-200 shrink-0">
+                        <i class="fa-solid fa-right-to-bracket text-lg"></i>
+                    </div>
+                    <div class="overflow-hidden">
+                        <div id="menu-auth-title" class="font-semibold truncate" data-i18n="menu_login">ចូលប្រើប្រាស់ / ចុះឈ្មោះ</div>
+                        <div id="menu-auth-sub" class="text-xs text-white/70 truncate" data-i18n="menu_login_sub">Log in or Create Account</div>
+                    </div>
+                </button>
+
+                <a href="https://t.me/lychandy" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center gap-4 p-3.5 rounded-2xl bg-gradient-to-r from-yellow-500/20 to-amber-500/20 hover:from-yellow-500/35 hover:to-amber-500/35 border border-yellow-300/30 transition">
+                    <div class="w-10 h-10 rounded-xl bg-yellow-400/30 flex items-center justify-center text-yellow-300">
+                        <i class="fa-solid fa-crown text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold text-yellow-200" data-i18n="menu_premium">គណនី Premium</div>
+                        <div class="text-xs text-white/70">t.me/lychandy</div>
+                    </div>
+                </a>
+
+                <a href="https://t.me/lychandy" target="_blank" rel="noopener noreferrer" 
+                   class="flex items-center gap-4 p-3.5 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/20 transition">
+                    <div class="w-10 h-10 rounded-xl bg-cyan-500/30 flex items-center justify-center text-cyan-200">
+                        <i class="fa-brands fa-telegram text-xl"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold" data-i18n="menu_contact">ទំនាក់ទំនងខ្ញុំ (Contact Me)</div>
+                        <div class="text-xs text-white/70">t.me/lychandy</div>
+                    </div>
+                </a>
+
+                <div class="p-3.5 rounded-2xl bg-white/10 border border-white/20 flex flex-col gap-3">
+                    <div class="flex items-center gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center text-emerald-200">
+                            <i class="fa-solid fa-gear text-lg"></i>
+                        </div>
+                        <div>
+                            <div class="font-semibold" data-i18n="menu_setting">ការកំណត់ (Setting)</div>
+                            <div class="text-xs text-white/70" data-i18n="menu_lang_sub">ប្តូរភាសា (Language)</div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button id="lang-km-btn" class="py-2 rounded-xl text-sm font-semibold bg-yellow-400 text-blue-950 transition">🇰🇭 ខ្មែរ</button>
+                        <button id="lang-en-btn" class="py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition">🇬🇧 English</button>
+                    </div>
+                </div>
+
+                <button id="btn-open-privacy" class="flex items-center gap-4 p-3.5 rounded-2xl bg-white/10 hover:bg-white/25 border border-white/20 transition text-left">
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/30 flex items-center justify-center text-purple-200">
+                        <i class="fa-solid fa-shield-halved text-lg"></i>
+                    </div>
+                    <div>
+                        <div class="font-semibold" data-i18n="menu_privacy">គោលការណ៍ឯកជនភាព</div>
+                        <div class="text-xs text-white/70">Privacy & Policy</div>
+                    </div>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Theme Color Picker inside Drawer -->
+        <div class="pt-4 mt-4 border-t border-white/20">
+            <div class="text-xs text-white/70 mb-2" data-i18n="bg_color_label">ប្តូរពណ៌ផ្ទៃខាងក្រោយ (Theme)</div>
+            <div class="flex items-center justify-between gap-2">
+                <button onclick="setTheme(1)" class="w-9 h-9 rounded-full bg-gradient-to-br from-blue-800 to-blue-400 border-2 border-white/60 hover:scale-110 transition"></button>
+                <button onclick="setTheme(2)" class="w-9 h-9 rounded-full bg-gradient-to-br from-purple-900 to-pink-500 border-2 border-white/60 hover:scale-110 transition"></button>
+                <button onclick="setTheme(3)" class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-900 to-cyan-700 border-2 border-white/60 hover:scale-110 transition"></button>
+                <button onclick="setTheme(4)" class="w-9 h-9 rounded-full bg-gradient-to-br from-teal-800 to-emerald-400 border-2 border-white/60 hover:scale-110 transition"></button>
+                <button onclick="setTheme(5)" class="w-9 h-9 rounded-full bg-gradient-to-br from-red-900 to-black border-2 border-white/60 hover:scale-110 transition"></button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-10 z-10 flex flex-col gap-6">
+        
+        <!-- Hero Text -->
+        <div class="text-center space-y-2">
+            <h1 class="text-2xl sm:text-4xl font-bold drop-shadow-md animated-color-text" data-i18n="hero_title">
+                សូមស្វាគមន៍មកកាន់សេវាកម្មឆ្លាតវៃខ្មែរ
+            </h1>
+            <p class="text-sm sm:text-base text-white/85 max-w-2xl mx-auto" data-i18n="hero_subtitle">
+                ជ្រើសរើសមុខងារសំខាន់ៗសម្រាប់ប្រើប្រាស់ប្រចាំថ្ងៃ។
+            </p>
+        </div>
+
+        <!-- Theme Color Quick Bar -->
+        <div class="flex items-center justify-center gap-3">
+            <span class="text-xs text-white/75" data-i18n="quick_theme">ពណ៌ផ្ទៃ៖</span>
+            <button onclick="setTheme(1)" class="w-6 h-6 rounded-full bg-gradient-to-br from-blue-800 to-blue-400 border border-white/70 hover:scale-125 transition"></button>
+            <button onclick="setTheme(2)" class="w-6 h-6 rounded-full bg-gradient-to-br from-purple-900 to-pink-500 border border-white/70 hover:scale-125 transition"></button>
+            <button onclick="setTheme(3)" class="w-6 h-6 rounded-full bg-gradient-to-br from-slate-900 to-cyan-700 border border-white/70 hover:scale-125 transition"></button>
+            <button onclick="setTheme(4)" class="w-6 h-6 rounded-full bg-gradient-to-br from-teal-800 to-emerald-400 border border-white/70 hover:scale-125 transition"></button>
+            <button onclick="setTheme(5)" class="w-6 h-6 rounded-full bg-gradient-to-br from-red-900 to-black border border-white/70 hover:scale-125 transition"></button>
+        </div>
+
+        <!-- TWO 16x9 MAIN FEATURE BANNER LOGO CARDS -->
+        <section class="w-full max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mt-4">
+            <!-- Card 1: KhmerTTS-Ai -->
+            <a id="card-khmertts" href="https://chandykh.github.io/KhmerTTS-Ai/" target="_blank" rel="noopener noreferrer"
+               class="card-16x9 glass-card glow-ring rounded-3xl p-5 sm:p-6 flex items-center justify-center gap-4 sm:gap-6 border border-white/35 bg-gradient-to-br from-indigo-900/70 via-purple-900/60 to-slate-950/80 group cursor-pointer">
+                
+                <img id="img-layer-tts"
+                     src="https://picsum.photos/id/1018/800/450"
+                     alt="KhmerTTS-Ai Background"
+                     class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out pointer-events-none opacity-85">
+                <div id="bg-layer-tts"
+                     class="absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out pointer-events-none -z-10"
+                     style="background: linear-gradient(135deg, #312e81, #7c3aed, #db2777);"></div>
+                <div class="absolute inset-0 opacity-20 pointer-events-none"
+                     style="background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 22px 22px;"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-slate-900/30 pointer-events-none"></div>
+
+                <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/35 flex items-center justify-center shrink-0 shadow-lg">
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="ttsGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="50%" stop-color="#fb7185"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                        </defs>
+                        <rect x="38" y="16" width="24" height="44" rx="12" fill="url(#ttsGrad)"/>
+                        <path d="M24 44C24 58.3594 35.6406 70 50 70C64.3594 70 76 58.3594 76 44" stroke="url(#ttsGrad)" stroke-width="6" stroke-linecap="round"/>
+                        <path d="M50 70V84M36 84H64" stroke="url(#ttsGrad)" stroke-width="6" stroke-linecap="round"/>
+                        <circle cx="20" cy="24" r="4" fill="#fde047"/>
+                        <circle cx="80" cy="24" r="4" fill="#38bdf8"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 text-left space-y-1">
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-wide animated-color-text drop-shadow">
+                        KhmerTTS-Ai
+                    </h2>
+                    <p class="text-xs sm:text-sm text-white/95 leading-snug drop-shadow" data-i18n="card_tts_desc">
+                        បំលែងអត្ថបទភាសាខ្មែរទៅជាសំឡេង AI ច្បាស់លាស់ និងធម្មជាតិ
+                    </p>
+                </div>
+            </a>
+
+            <!-- Card 2: KhmerWeather -->
+            <a id="card-khmerweather" href="https://chandykh.github.io/KhmerWeather/" target="_blank" rel="noopener noreferrer"
+               class="card-16x9 glass-card glow-ring rounded-3xl p-5 sm:p-6 flex items-center justify-center gap-4 sm:gap-6 border border-white/35 bg-gradient-to-br from-sky-800/70 via-cyan-900/60 to-slate-950/80 group cursor-pointer">
+                
+                <img id="img-layer-weather"
+                     src="https://picsum.photos/id/1015/800/450"
+                     alt="KhmerWeather Background"
+                     class="absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out pointer-events-none opacity-85">
+                <div id="bg-layer-weather"
+                     class="absolute inset-0 w-full h-full transition-all duration-1000 ease-in-out pointer-events-none -z-10"
+                     style="background: linear-gradient(135deg, #0369a1, #0d9488, #2563eb);"></div>
+                <div class="absolute inset-0 opacity-20 pointer-events-none"
+                     style="background-image: radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px); background-size: 22px 22px;"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-900/35 to-slate-900/30 pointer-events-none"></div>
+
+                <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/15 backdrop-blur-md border border-white/35 flex items-center justify-center shrink-0 shadow-lg">
+                    <svg class="w-12 h-12 sm:w-14 sm:h-14" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="sunGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fde047"/>
+                                <stop offset="100%" stop-color="#f97316"/>
+                            </linearGradient>
+                            <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ffffff"/>
+                                <stop offset="100%" stop-color="#38bdf8"/>
+                            </linearGradient>
+                        </defs>
+                        <circle cx="62" cy="36" r="18" fill="url(#sunGrad)"/>
+                        <path d="M28 70H68C76.2843 70 83 63.2843 83 55C83 47.4193 77.3759 41.153 70.0725 40.1456C67.4258 31.3849 59.3016 25 49.6875 25C38.2621 25 29 34.2621 29 45.6875C29 46.2385 29.0215 46.7845 29.0637 47.3247C22.2738 48.6288 17.1429 54.6022 17.1429 61.7857C17.1429 66.3223 21.9999 70 28 70Z" fill="url(#cloudGrad)"/>
+                        <path d="M36 78L32 88M52 78L48 88M68 78L64 88" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+
+                <div class="relative z-10 text-left space-y-1">
+                    <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold tracking-wide animated-color-text drop-shadow">
+                        KhmerWeather
+                    </h2>
+                    <p class="text-xs sm:text-sm text-white/95 leading-snug drop-shadow" data-i18n="card_weather_desc">
+                        ព័ត៌មានព្យាករណ៍អាកាសធាតុប្រចាំថ្ងៃ សីតុណ្ហភាព និងភ្លៀងនៅកម្ពុជា
+                    </p>
+                </div>
+            </a>
+        </section>
+
+        <!-- ប្រអប់ពាណិជ្ជកម្ម Adsterra (Banner 468x60) -->
+        <section class="w-full max-w-4xl mx-auto mt-2">
+            <div class="glass-card rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-center border border-white/25 overflow-hidden">
+                <span class="text-[10px] uppercase tracking-widest text-white/50 mb-2">
+                    Advertisement
+                </span>
+                <div class="w-full overflow-x-auto flex justify-center">
+                    <script type="text/javascript">
+                        atOptions = {
+                            'key' : 'f600a7423f10c731d25d32612dfe3aa2',
+                            'format' : 'iframe',
+                            'height' : 60,
+                            'width' : 468,
+                            'params' : {}
+                        };
+                    </script>
+                    <script type="text/javascript" data-cfasync="false" src="https://bicea.org/22/f600a7423f10c731d25d32612dfe3aa2"></script>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer with Admin Contact Info & Credit -->
+    <footer class="z-10 mt-auto w-full px-4 pb-6 pt-4">
+        <div class="max-w-4xl mx-auto glass-card rounded-3xl p-6 text-center sm:text-left">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm pb-5 border-b border-white/20">
+                <div class="flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-yellow-300">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-white/70" data-i18n="footer_address_label">អាសយដ្ឋាន (Address)</div>
+                        <div class="font-semibold natural-gradient-text">ក្រុងសៀមរាប, ប្រទេសកម្ពុជា</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-yellow-300">
+                        <i class="fa-solid fa-phone"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-white/70" data-i18n="footer_phone_label">លេខទូរស័ព្ទ (Phone)</div>
+                        <div class="font-semibold natural-gradient-text">+855 883 302 038</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-center sm:justify-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center text-yellow-300">
+                        <i class="fa-solid fa-envelope"></i>
+                    </div>
+                    <div>
+                        <div class="text-xs text-white/70">Gmail</div>
+                        <div class="font-semibold natural-gradient-text">Chandykh07@gmail.com</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Credit & Exact Live Date -->
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm">
+                <div class="natural-gradient-text font-semibold">
+                    &copy; <span id="current-year">2026</span> 
+                    <strong>ChanDyKH</strong> — Website Credit by 
+                    <strong>Admin PuDy</strong>
+                </div>
+                <div class="bg-white/10 px-3 py-1 rounded-full font-mono text-xs border border-white/15">
+                    <i class="fa-regular fa-clock mr-1 text-yellow-300"></i> <span id="live-date-time" class="natural-gradient-text font-semibold">--/--/---- --:--:--</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal: Login / Register -->
+    <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="w-full max-w-md bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-hidden relative max-h-[92vh] overflow-y-auto">
+            <button onclick="closeModal('auth-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center transition z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="px-8 pt-8 pb-5 text-center">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-indigo-600 text-white shadow-lg shadow-indigo-500/30 mb-3">
+                    <i data-lucide="shield-check" class="w-8 h-8"></i>
+                </div>
+                <h1 id="form-title" class="text-2xl font-bold text-slate-900 dark:text-white">
+                    ស្វាគមន៍ការត្រឡប់មកវិញ
+                </h1>
+                <p id="form-subtitle" class="text-sm text-slate-500 dark:text-slate-400 mt-1">
+                    សូមបញ្ចូលព័ត៌មានគណនីរបស់អ្នកដើម្បីចូលប្រើប្រាស់
+                </p>
+            </div>
+
+            <div id="alert-box" class="hidden mx-8 mb-4 px-4 py-3 rounded-xl text-sm flex items-start gap-2.5">
+                <i id="alert-icon" data-lucide="alert-circle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+                <span id="alert-message"></span>
+            </div>
+
+            <form id="login-form" class="px-8 pb-8 space-y-4 fade-in" novalidate>
+                <div>
+                    <label for="login-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        អ៊ីមែល ឬ លេខទូរស័ព្ទ
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </span>
+                        <input type="text" id="login-email" required
+                            placeholder="example@email.com"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="login-password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        ពាក្យសម្ងាត់
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </span>
+                        <input type="password" id="login-password" required
+                            placeholder="••••••••"
+                            class="w-full pl-11 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                        <button type="button" onclick="togglePassword('login-password', this)"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="remember-me" class="w-4 h-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500">
+                        <span class="text-slate-600 dark:text-slate-400">ចងចាំខ្ញុំ</span>
+                    </label>
+                    <a href="javascript:void(0)" onclick="showAlert('សូមទាក់ទងអ្នកគ្រប់គ្រងប្រព័ន្ធ (t.me/lychandy) ដើម្បីកំណត់ពាក្យសម្ងាត់ឡើងវិញ។', 'info')"
+                        class="text-indigo-600 dark:text-indigo-400 hover:underline font-medium">
+                        ភ្លេចពាក្យសម្ងាត់?
+                    </a>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-indigo-500/25 transition duration-200 flex items-center justify-center gap-2">
+                    <span>ចូលប្រើប្រាស់</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+
+                <p class="text-center text-sm text-slate-600 dark:text-slate-400 pt-2">
+                    មិនទាន់មានគណនីមែនទេ?
+                    <button type="button" onclick="switchForm('register')"
+                        class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline ml-1">
+                        ចុះឈ្មោះនៅទីនេះ
+                    </button>
+                </p>
+            </form>
+
+            <form id="register-form" class="hidden px-8 pb-8 space-y-4 fade-in" novalidate>
+                <div>
+                    <label for="reg-name" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        ឈ្មោះពេញ ឬ ឈ្មោះអ្នកប្រើប្រាស់
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="user" class="w-5 h-5"></i>
+                        </span>
+                        <input type="text" id="reg-name" required
+                            placeholder="ឧ. សុខ ដារ៉ា"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="reg-email" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        អ៊ីមែល
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="mail" class="w-5 h-5"></i>
+                        </span>
+                        <input type="email" id="reg-email" required
+                            placeholder="example@email.com"
+                            class="w-full pl-11 pr-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="reg-password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        ពាក្យសម្ងាត់ <span class="text-xs text-slate-400">(យ៉ាងតិច ៨ តួអក្សរ)</span>
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="lock" class="w-5 h-5"></i>
+                        </span>
+                        <input type="password" id="reg-password" required
+                            placeholder="••••••••"
+                            class="w-full pl-11 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                        <button type="button" onclick="togglePassword('reg-password', this)"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="reg-confirm-password" class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">
+                        បញ្ជាក់ពាក្យសម្ងាត់
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                            <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        </span>
+                        <input type="password" id="reg-confirm-password" required
+                            placeholder="••••••••"
+                            class="w-full pl-11 pr-11 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/50 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition">
+                        <button type="button" onclick="togglePassword('reg-confirm-password', this)"
+                            class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">
+                            <i data-lucide="eye" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <button type="submit"
+                    class="w-full py-3 px-4 bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-indigo-500/25 transition duration-200 flex items-center justify-center gap-2 mt-2">
+                    <span>បង្កើតគណនី</span>
+                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                </button>
+
+                <p class="text-center text-sm text-slate-600 dark:text-slate-400 pt-2">
+                    មានគណនីរួចហើយមែនទេ?
+                    <button type="button" onclick="switchForm('login')"
+                        class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline ml-1">
+                        ចូលប្រើប្រាស់
+                    </button>
+                </p>
+            </form>
+
+            <div id="dashboard-view" class="hidden px-8 pb-8 text-center space-y-4 fade-in">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 mb-2">
+                    <i data-lucide="user-check" class="w-8 h-8"></i>
+                </div>
+                <h2 id="user-display-name" class="text-xl font-bold text-slate-900 dark:text-white"></h2>
+                <p id="user-display-email" class="text-sm text-slate-500 dark:text-slate-400"></p>
+                <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
+                    អ្នកបានចូលប្រើប្រាស់ដោយជោគជ័យ! ទិន្នន័យគណនីរបស់អ្នកត្រូវបានរក្សាទុកយ៉ាងមានសុវត្ថិភាព។
+                </div>
+                <button type="button" id="logout-btn"
+                    class="w-full py-3 px-4 bg-rose-600 hover:bg-rose-700 active:scale-[0.99] text-white font-semibold rounded-xl shadow-md shadow-rose-500/25 transition duration-200 flex items-center justify-center gap-2">
+                    <i data-lucide="log-out" class="w-4 h-4"></i>
+                    <span>ចាកចេញពីគណនី (Logout)</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Privacy & Policy -->
+    <div id="privacy-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="glass-card rounded-3xl w-full max-w-lg p-6 relative border border-white/30 max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('privacy-modal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/15 hover:bg-white/30 flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 class="text-xl font-bold mb-3 flex items-center gap-2">
+                <i class="fa-solid fa-shield-halved text-yellow-300"></i> Privacy & Policy
+            </h2>
+            <div class="space-y-3 text-sm text-white/85 leading-relaxed">
+                <p><strong>1. ការការពារទិន្នន័យ (Data Protection):</strong> គេហទំព័រ ChanDyKH មិនរក្សាទុកអត្ថបទ ឬសំឡេងដែលអ្នកបានបំលែងនៅលើម៉ាស៊ីនមេជាអចិន្ត្រៃយ៍ឡើយ។</p>
+                <p><strong>2. ការប្រើប្រាស់សេវាកម្ម (Usage):</strong> សូមប្រើប្រាស់ឧបករណ៍បំលែងសំឡេងនេះក្នុងគោលបំណងស្របច្បាប់ អប់រំ និងបង្កើតមាតិកាល្អៗតែប៉ុណ្ណោះ។</p>
+                <p><strong>3. ទំនាក់ទំនង (Contact):</strong> ប្រសិនបើមានចម្ងល់ផ្សេងៗ សូមទាក់ទងមកកាន់ Admin តាមរយៈ Telegram: <a href="https://t.me/lychandy" target="_blank" class="text-yellow-300 underline">t.me/lychandy</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Website Script -->
+    <script>
+        const rumduolSVG = (size = 38) => `
+            <svg width="${size}" height="${size}" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 8 C62 28 72 42 50 58 C28 42 38 28 50 8 Z" fill="#FFF2A6" stroke="#EAB308" stroke-width="2"/>
+                <path d="M88 68 C68 68 54 68 48 52 C68 42 82 52 88 68 Z" fill="#FFE87C" stroke="#EAB308" stroke-width="2"/>
+                <path d="M12 68 C32 68 46 68 52 52 C32 42 18 52 12 68 Z" fill="#FFE87C" stroke="#EAB308" stroke-width="2"/>
+                <circle cx="50" cy="52" r="10" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+                <circle cx="50" cy="52" r="4" fill="#A16207"/>
+            </svg>
+        `;
+
+        function initFloatingFlowers() {
+            const container = document.getElementById('rumduol-container');
+            const count = 12;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'rumduol-flower';
+                const size = 26 + Math.random() * 28;
+                el.innerHTML = rumduolSVG(size);
+                el.style.left = `${Math.random() * 95}%`;
+                el.style.top = `${Math.random() * 90}%`;
+                el.style.animationDelay = `${Math.random() * 6}s`;
+                el.style.animationDuration = `${8 + Math.random() * 6}s`;
+                container.appendChild(el);
+            }
+        }
+
+        document.addEventListener('click', (e) => {
+            if (e.target.closest('button, a, input, textarea, select, #auth-modal, #privacy-modal')) return;
+            const flower = document.createElement('div');
+            flower.className = 'click-flower';
+            flower.innerHTML = rumduolSVG(34);
+            flower.style.left = `${e.clientX}px`;
+            flower.style.top = `${e.clientY}px`;
+            document.body.appendChild(flower);
+            setTimeout(() => flower.remove(), 1800);
+        });
+
+        function setTheme(num) {
+            document.body.classList.remove('bg-theme-1', 'bg-theme-2', 'bg-theme-3', 'bg-theme-4', 'bg-theme-5');
+            document.body.classList.add(`bg-theme-${num}`);
+        }
+
+        const sideMenu = document.getElementById('side-menu');
+        const menuOverlay = document.getElementById('menu-overlay');
+
+        function toggleMenu(open) {
+            if (open) {
+                sideMenu.classList.remove('translate-x-full');
+                menuOverlay.classList.remove('hidden');
+            } else {
+                sideMenu.classList.add('translate-x-full');
+                menuOverlay.classList.add('hidden');
+            }
+        }
+
+        function scrollToSection(id) {
+            toggleMenu(false);
+            const target = document.getElementById(id);
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                target.classList.add('ring-4', 'ring-yellow-300/70');
+                setTimeout(() => target.classList.remove('ring-4', 'ring-yellow-300/70'), 1400);
+            }
+        }
+
+        document.getElementById('menu-open-btn').addEventListener('click', () => toggleMenu(true));
+        document.getElementById('menu-close-btn').addEventListener('click', () => toggleMenu(false));
+        menuOverlay.addEventListener('click', () => toggleMenu(false));
+
+        function openModal(id) {
+            toggleMenu(false);
+            const m = document.getElementById(id);
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeModal(id) {
+            const m = document.getElementById(id);
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+
+        document.getElementById('btn-open-auth').addEventListener('click', () => openModal('auth-modal'));
+        document.getElementById('btn-open-privacy').addEventListener('click', () => openModal('privacy-modal'));
+
+        const translations = {
+            km: {
+                menu_title: 'ម៉ឺនុយ (Menu)',
+                menu_tts_sub: 'បំលែងអក្សរជាសំឡេង AI',
+                menu_weather_sub: 'ព្យាករណ៍អាកាសធាតុខ្មែរ',
+                menu_login: 'ចូលប្រើប្រាស់ / ចុះឈ្មោះ',
+                menu_login_sub: 'Log in ឬបង្កើតគណនីថ្មី',
+                menu_premium: 'គណនី Premium',
+                menu_contact: 'ទំនាក់ទំនងខ្ញុំ (Contact Me)',
+                menu_setting: 'ការកំណត់ (Setting)',
+                menu_lang_sub: 'ប្តូរភាសា (Khmer / English)',
+                menu_privacy: 'គោលការណ៍ឯកជនភាព',
+                bg_color_label: 'ប្តូរពណ៌ផ្ទៃខាងក្រោយ (Theme)',
+                hero_title: 'សូមស្វាគមន៍មកកាន់សេវាកម្មឆ្លាតវៃខ្មែរ',
+                hero_subtitle: 'ជ្រើសរើសមុខងារសំខាន់ៗសម្រាប់ប្រើប្រាស់ប្រចាំថ្ងៃ',
+                quick_theme: 'ពណ៌ផ្ទៃ៖',
+                card_tts_desc: 'បំលែងអត្ថបទភាសាខ្មែរទៅជាសំឡេង AI ច្បាស់លាស់ និងធម្មជាតិ',
+                card_weather_desc: 'ព័ត៌មានព្យាករណ៍អាកាសធាតុប្រចាំថ្ងៃ សីតុណ្ហភាព និងភ្លៀងនៅកម្ពុជា',
+                footer_address_label: 'អាសយដ្ឋាន (Address)',
+                footer_phone_label: 'លេខទូរស័ព្ទ (Phone)'
+            },
+            en: {
+                menu_title: 'Menu',
+                menu_tts_sub: 'Khmer AI Text-to-Speech',
+                menu_weather_sub: 'Cambodia Weather Forecast',
+                menu_login: 'Log in / Sign up',
+                menu_login_sub: 'Access or create an account',
+                menu_premium: 'Premium Access',
+                menu_contact: 'Contact Me',
+                menu_setting: 'Settings',
+                menu_lang_sub: 'Switch Language (KM / EN)',
+                menu_privacy: 'Privacy & Policy',
+                bg_color_label: 'Background Theme Color',
+                hero_title: 'Welcome to Khmer Smart Services',
+                hero_subtitle: 'Select either of the two main features below.',
+                quick_theme: 'Theme:',
+                card_tts_desc: 'Convert Khmer text into clear and natural AI speech',
+                card_weather_desc: 'Daily weather forecast, temperature, and rain updates in Cambodia',
+                footer_address_label: 'Address',
+                footer_phone_label: 'Phone'
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang] || translations.km;
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) el.innerHTML = dict[key];
+            });
+            const kmBtn = document.getElementById('lang-km-btn');
+            const enBtn = document.getElementById('lang-en-btn');
+            if (lang === 'km') {
+                kmBtn.className = 'py-2 rounded-xl text-sm font-semibold bg-yellow-400 text-blue-950 transition';
+                enBtn.className = 'py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition';
+            } else {
+                enBtn.className = 'py-2 rounded-xl text-sm font-semibold bg-yellow-400 text-blue-950 transition';
+                kmBtn.className = 'py-2 rounded-xl text-sm font-semibold bg-white/15 text-white hover:bg-white/25 transition';
+            }
+        }
+
+        document.getElementById('lang-km-btn').addEventListener('click', () => setLanguage('km'));
+        document.getElementById('lang-en-btn').addEventListener('click', () => setLanguage('en'));
+
+        function updateClock() {
+            const now = new Date();
+            const yearEl = document.getElementById('current-year');
+            const liveDateEl = document.getElementById('live-date-time');
+            if (yearEl) yearEl.textContent = now.getFullYear();
+            if (liveDateEl) {
+                const day = String(now.getDate()).padStart(2, '0');
+                const month = String(now.getMonth() + 1).padStart(2, '0');
+                const year = now.getFullYear();
+                const time = now.toLocaleTimeString('en-GB', { hour12: false });
+                liveDateEl.textContent = `${day}/${month}/${year} | ${time}`;
+            }
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        function initCardSlideshow() {
+            const ttsImages = [
+                'https://picsum.photos/id/1018/800/450',
+                'https://picsum.photos/id/1019/800/450',
+                'https://picsum.photos/id/1025/800/450',
+                'https://picsum.photos/id/1039/800/450'
+            ];
+
+            const weatherImages = [
+                'https://picsum.photos/id/1015/800/450',
+                'https://picsum.photos/id/1016/800/450',
+                'https://picsum.photos/id/1036/800/450',
+                'https://picsum.photos/id/1043/800/450'
+            ];
+
+            const ttsBackgrounds = [
+                'linear-gradient(135deg, #312e81 0%, #7c3aed 50%, #db2777 100%)',
+                'linear-gradient(135deg, #1e1b4b 0%, #0284c7 50%, #7e22ce 100%)',
+                'linear-gradient(135deg, #4c1d95 0%, #be185d 50%, #f59e0b 100%)',
+                'linear-gradient(135deg, #0f172a 0%, #4f46e5 50%, #06b6d4 100%)'
+            ];
+
+            const weatherBackgrounds = [
+                'linear-gradient(135deg, #0369a1 0%, #0d9488 50%, #2563eb 100%)',
+                'linear-gradient(135deg, #0f766e 0%, #10b981 50%, #0284c7 100%)',
+                'linear-gradient(135deg, #1d4ed8 0%, #0891b2 50%, #f59e0b 100%)',
+                'linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #14b8a6 100%)'
+            ];
+
+            const ttsImgEl = document.getElementById('img-layer-tts');
+            const weatherImgEl = document.getElementById('img-layer-weather');
+            const ttsBgEl = document.getElementById('bg-layer-tts');
+            const weatherBgEl = document.getElementById('bg-layer-weather');
+            let ttsIdx = 0;
+            let weatherIdx = 0;
+
+            setInterval(() => {
+                ttsIdx = (ttsIdx + 1) % ttsImages.length;
+                if (ttsImgEl) {
+                    ttsImgEl.style.opacity = '0.25';
+                    setTimeout(() => {
+                        ttsImgEl.src = ttsImages[ttsIdx];
+                        ttsImgEl.style.opacity = '0.85';
+                    }, 300);
+                }
+                if (ttsBgEl) {
+                    ttsBgEl.style.background = ttsBackgrounds[ttsIdx];
+                }
+
+                weatherIdx = (weatherIdx + 1) % weatherImages.length;
+                if (weatherImgEl) {
+                    weatherImgEl.style.opacity = '0.25';
+                    setTimeout(() => {
+                        weatherImgEl.src = weatherImages[weatherIdx];
+                        weatherImgEl.style.opacity = '0.85';
+                    }, 300);
+                }
+                if (weatherBgEl) {
+                    weatherBgEl.style.background = weatherBackgrounds[weatherIdx];
+                }
+            }, 3000);
+        }
+
+        window.onload = () => {
+            initFloatingFlowers();
+            initCardSlideshow();
+            if (window.lucide) lucide.createIcons();
+        };
+    </script>
+
+    <!-- Local Storage Auth Handler -->
+    <script>
+        const LOCAL_USERS_KEY = 'chandytts_local_users_v1';
+        const SESSION_USER_KEY = 'logged_in_user';
+
+        function getLocalUsers() {
+            try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || '[]'); } catch { return []; }
+        }
+        function saveLocalUsers(users) {
+            localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+        }
+
+        const loginForm = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+        const dashboardView = document.getElementById('dashboard-view');
+        const formTitle = document.getElementById('form-title');
+        const formSubtitle = document.getElementById('form-subtitle');
+        const alertBox = document.getElementById('alert-box');
+        const alertMessage = document.getElementById('alert-message');
+        const alertIcon = document.getElementById('alert-icon');
+        const userDisplayName = document.getElementById('user-display-name');
+        const userDisplayEmail = document.getElementById('user-display-email');
+        const logoutBtn = document.getElementById('logout-btn');
+        const menuAuthTitle = document.getElementById('menu-auth-title');
+        const menuAuthSub = document.getElementById('menu-auth-sub');
+        const menuAuthIconBox = document.getElementById('menu-auth-icon-box');
+
+        async function hashPassword(password) {
+            if (window.crypto && window.crypto.subtle) {
+                const data = new TextEncoder().encode(password);
+                const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+                return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+            }
+            return btoa(unescape(encodeURIComponent(password)));
+        }
+
+        window.switchForm = function(type) {
+            alertBox.classList.add('hidden');
+            dashboardView.classList.add('hidden');
+            if (type === 'register') {
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+                formTitle.textContent = 'បង្កើតគណនីថ្មី';
+                formSubtitle.textContent = 'សូមបំពេញព័ត៌មានខាងក្រោមដើម្បីចុះឈ្មោះ';
+            } else {
+                registerForm.classList.add('hidden');
+                loginForm.classList.remove('hidden');
+                formTitle.textContent = 'ស្វាគមន៍ការត្រឡប់មកវិញ';
+                formSubtitle.textContent = 'សូមបញ្ចូលព័ត៌មានគណនីរបស់អ្នកដើម្បីចូលប្រើប្រាស់';
+            }
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.togglePassword = function(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const isPassword = input.type === 'password';
+            input.type = isPassword ? 'text' : 'password';
+            btn.innerHTML = `<i data-lucide="${isPassword ? 'eye-off' : 'eye'}" class="w-5 h-5"></i>`;
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.showAlert = function(message, type = 'error') {
+            alertBox.className = 'mx-8 mb-4 px-4 py-3 rounded-xl text-sm flex items-start gap-2.5 fade-in';
+            if (type === 'success') {
+                alertBox.classList.add('bg-emerald-50', 'dark:bg-emerald-950/50', 'text-emerald-700', 'dark:text-emerald-300', 'border', 'border-emerald-200', 'dark:border-emerald-800');
+                alertIcon.setAttribute('data-lucide', 'check-circle-2');
+            } else if (type === 'info') {
+                alertBox.classList.add('bg-blue-50', 'dark:bg-blue-950/50', 'text-blue-700', 'dark:text-blue-300', 'border', 'border-blue-200', 'dark:border-blue-800');
+                alertIcon.setAttribute('data-lucide', 'info');
+            } else {
+                alertBox.classList.add('bg-rose-50', 'dark:bg-rose-950/50', 'text-rose-700', 'dark:text-rose-300', 'border', 'border-rose-200', 'dark:border-rose-800');
+                alertIcon.setAttribute('data-lucide', 'alert-circle');
+            }
+            alertMessage.textContent = message;
+            if (window.lucide) lucide.createIcons();
+        };
+
+        function showDashboard(user) {
+            alertBox.classList.add('hidden');
+            loginForm.classList.add('hidden');
+            registerForm.classList.add('hidden');
+            dashboardView.classList.remove('hidden');
+            formTitle.textContent = 'គណនីរបស់ខ្ញុំ';
+            formSubtitle.textContent = 'អ្នកកំពុងស្ថិតនៅក្នុងប្រព័ន្ធ';
+            userDisplayName.textContent = user.full_name;
+            userDisplayEmail.textContent = user.email;
+            menuAuthTitle.textContent = user.full_name;
+            menuAuthSub.textContent = user.email;
+            menuAuthIconBox.className = 'w-10 h-10 rounded-xl bg-emerald-500/30 flex items-center justify-center text-emerald-300 shrink-0';
+            menuAuthIconBox.innerHTML = '<i class="fa-solid fa-user-check text-lg"></i>';
+            if (window.lucide) lucide.createIcons();
+        }
+
+        const savedUserStr = sessionStorage.getItem(SESSION_USER_KEY) || localStorage.getItem(SESSION_USER_KEY);
+        if (savedUserStr) {
+            try {
+                const u = JSON.parse(savedUserStr);
+                if (u && u.email) showDashboard(u);
+            } catch {}
+        }
+
+        logoutBtn.addEventListener('click', () => {
+            sessionStorage.removeItem(SESSION_USER_KEY);
+            localStorage.removeItem(SESSION_USER_KEY);
+            menuAuthTitle.textContent = 'ចូលប្រើប្រាស់ / ចុះឈ្មោះ';
+            menuAuthSub.textContent = 'Log in ឬបង្កើតគណនីថ្មី';
+            menuAuthIconBox.className = 'w-10 h-10 rounded-xl bg-blue-500/30 flex items-center justify-center text-blue-200 shrink-0';
+            menuAuthIconBox.innerHTML = '<i class="fa-solid fa-right-to-bracket text-lg"></i>';
+            switchForm('login');
+            showAlert('អ្នកបានចាកចេញពីគណនីដោយជោគជ័យ!', 'info');
+        });
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+            const remember = document.getElementById('remember-me')?.checked || false;
+            if (!email || !password) return showAlert('សូមបំពេញអ៊ីមែល និងពាក្យសម្ងាត់ឱ្យបានគ្រប់គ្រាន់!');
+            const hashed = await hashPassword(password);
+            const matched = getLocalUsers().find(u => u.email === email && u.password === hashed);
+            if (!matched) return showAlert('អ៊ីមែល ឬ ពាក្យសម្ងាត់មិនត្រឹមត្រូវទេ!');
+            const payload = JSON.stringify(matched);
+            sessionStorage.setItem(SESSION_USER_KEY, payload);
+            if (remember) localStorage.setItem(SESSION_USER_KEY, payload);
+            loginForm.reset();
+            showDashboard(matched);
+        });
+
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
+            const confirm = document.getElementById('reg-confirm-password').value;
+            if (!name || !email || !password || !confirm) return showAlert('សូមបំពេញព័ត៌មានគ្រប់ប្រអប់ទាំងអស់!');
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return showAlert('ទម្រង់អ៊ីមែលមិនត្រឹមត្រូវទេ!');
+            if (password.length < 8) return showAlert('ពាក្យសម្ងាត់ត្រូវតែមានយ៉ាងតិច ៨ តួអក្សរ!');
+            if (password !== confirm) return showAlert('ពាក្យសម្ងាត់ និងការបញ្ជាក់ពាក្យសម្ងាត់មិនដូចគ្នាទេ!');
+            const users = getLocalUsers();
+            if (users.some(u => u.email === email)) return showAlert('អ៊ីមែលនេះមានគេប្រើប្រាស់រួចហើយ!');
+            users.push({ id: crypto.randomUUID(), full_name: name, email, password: await hashPassword(password), created_at: new Date().toISOString() });
+            saveLocalUsers(users);
+            showAlert('ចុះឈ្មោះគណនីបានជោគជ័យ! អ្នកអាចចូលប្រើប្រាស់បានឥឡូវនេះ។', 'success');
+            registerForm.reset();
+            setTimeout(() => switchForm('login'), 1200);
+        });
+    </script>
+</body>
+</html>
